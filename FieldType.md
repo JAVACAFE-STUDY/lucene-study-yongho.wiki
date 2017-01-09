@@ -11,7 +11,7 @@ FieldType은 하나의 Field를 위한 속성들로 구성된다.
 protected void checkIfFrozen()
 ```
 
-FieldType의 freeze 필드가 true인 경우에는 예외를 발생시킨다. 서브 클래스는 setter 내에서 이것을 추가 상태로 호출해야합니다.
+FieldType의 freeze 필드가 true인 경우에는 예외를 발생시킨다.
 
 ### freeze
 
