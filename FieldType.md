@@ -27,7 +27,7 @@ public void freeze()
 public boolean stored()
 ```
 
-이 필드의 값이 true인 경우 저장되어야 한다. 기본값은 falseTrue if the field's value should be stored
+이 필드의 값이 true인 경우 저장되어야 한다. 기본값은 false.
 stored 메서드는 IndexableFieldType 인터페이스의 메소드를 구현한 것이다.
 
 
