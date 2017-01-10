@@ -31,6 +31,8 @@ public boolean stored()
 * 이 필드의 값이 true인 경우 저장되어야 한다. 
 * 기본값은 false.
 * IndexableFieldType 인터페이스의 메소드를 구현한 것이다.
+* 연관 메소드
+  * setStored(boolean)
 
 ### setStored
 
@@ -40,6 +42,8 @@ public void setStored(boolean value)
 
 * 이 필드를 저장하려면 true로 설정한다.
 * 설정 시도 시 frozen 값이 true로 되어 있는 경우 IllegalStateException 발생.
+* 연관 메소드
+  * stored()
 
 ### tokenized
 
