@@ -168,6 +168,128 @@ public void setStoreTermVectorPayloads(boolean value)
 public boolean omitNorms()
 ```
 
+* norm 값을 필드에서 제외시키는 경우 true를 반환한다.
+* 이는 메모리를 절약하지만 scoring 품질은 떨어지며, 색인 시에 boost 값을 사용할 수 없다.
+* IndexableFieldType 인터페이스의 메소드를 구현한 것이다.
+* 기본 값은 false.
+* 연관 메소드
+  * setOmitNorms(boolean)
+
+### setOmitNorms
+
+```java
+public void setOmitNorms(boolean value)
+```
+
+* norm 값을 필드에서 제외시키려면 true를 설정한다.
+* 설정 시도 시 frozen 값이 true로 되어 있는 경우 IllegalStateException 발생.
+* 연관 메소드
+  * omitNorms()
+
+### indexOptions
+
+```java
+public IndexOptions indexOptions()
+```
+
+* 역파일 색인으로 기록되어야 할 항목들을 명시한다.
+* 기본 값은 IndexOptions.DOCS_AND_FREQS_AND_POSITIONS.
+* IndexableFieldType 인터페이스의 메소드를 구현한 것이다.
+* 연관 메소드
+  * setIndexOptions(IndexOptions)
+
+### setIndexOptions
+
+```java
+public void setIndexOptions(IndexOptions value)
+```
+
+* 이 필드의 색인 옵션들을 지정한다.
+* 설정 시도 시 frozen 값이 true로 되어 있는 경우 IllegalStateException 발생.
+* 연관 메소드
+  * indexOptions()
+
+### setNumericType
+
+```java
+@Deprecated
+public void setNumericType(FieldType.LegacyNumericType type)
+```
+
+* 이 메소드는 Deprecate 되었으므로 `PointValues`로 대체할 것을 권장한다.
+* 필드의 numeric type을 정의.
+* 이 필드가 numeric type을 가지지 않을 경우 null.
+* 설정 시도 시 frozen 값이 true로 되어 있는 경우 IllegalStateException 발생.
+* 연관 메소드
+  * numericType()
+
+### numericType
+
+```java
+@Deprecated
+public FieldType.LegacyNumericType numericType()
+```
+
+* 이 메소드는 Deprecate 되었으므로 `PointValues`로 대체할 것을 권장한다.
+* null이 아닌 경우 이 필드의 값은 숫자로 색인될 것이므로 검색 시에 LegacyNumericRangeQuery를 사용할 수 있게 된다.
+* 기본 값은 null(numeric type 사용 안함).
+* 연관 메소드
+  * setNumericType(org.apache.lucene.document.FieldType.LegacyNumericType)
+
+### setNumericPrecisionStep
+
+```java
+@Deprecated
+public void setNumericPrecisionStep(int precisionStep)
+```
+
+* 이 메소드는 Deprecate 되었으므로 `PointValues`로 대체할 것을 권장한다.
+* 이 필드의 숫자 정확도 단계(numeric precision step)를 설정한다.
+* 정확도 단계 값이 1보다 작으면 IllegalArgumentException 발생.
+* 설정 시도 시 frozen 값이 true로 되어 있는 경우 IllegalStateException 발생.
+* 연관 메소드
+  * numericPrecisionStep()
+
+### numericPrecisionStep
+
+```java
+@Deprecated
+public int numericPrecisionStep()
+```
+
+* 이 메소드는 Deprecate 되었으므로 `PointValues`로 대체할 것을 권장한다.
+* 이 필드의 숫자 정확도 단계(numeric precision step)를 반환한다.
+* numericType() 메소드가 null을 반환하는 경우 아무런 효력이 없다.
+* 기본값은 LegacyNumericUtils.PRECISION_STEP_DEFAULT.
+* 연관 메소드
+  * setNumericPrecisionStep(int)
+
+### setDimensions
+
+```java
+public void setDimensions(int dimensionCount,
+                          int dimensionNumBytes)
+```
+
+* point로 색인하는 것을 활성화 한다.
+
+### pointDimensionCount
+
+```java
+public int pointDimensionCount()
+```
+
+* 활성화 되어 있으면 이 필드는 point로 색인된다.
+* IndexableFieldType 인터페이스의 메소드를 구현한 것이다.
+
+### pointNumBytes
+
+```java
+public int pointNumBytes()
+```
+
+* 각 dimension 값들의 byte 수
+* IndexableFieldType 인터페이스의 메소드를 구현한 것이다.
 
 ## 참고
 
