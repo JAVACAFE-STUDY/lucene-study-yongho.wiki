@@ -41,5 +41,6 @@ threadGroup = {RunnerThreadGroup@1026} "com.carrotsearch.randomizedtesting.Runne
 
 ## InfoStream
 
+* 패키지 : org.apache.lucene.util.InfoStream
 * IndexWriter와 같은 루씬 클래스들을 위한 디버깅 API
 * message를 출력하기 위한 용도.
